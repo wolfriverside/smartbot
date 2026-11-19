@@ -1,0 +1,307 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.dev-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.dev-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.avatar-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.controls-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.control-card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.control-card h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.toggle-btn.active {
+  background-color: var(--accent-color);
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+}
+
+.toggle-btn.active:hover {
+  background-color: var(--accent-hover);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.status-bar {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-fill {
+  height: 100%;
+  background-color: var(--success-color);
+  transition: width 0.1s linear;
+}
+
+.error-text {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.status-indicator {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.status-on {
+  color: var(--success-color);
+  font-weight: 500;
+}
+
+.status-off {
+  color: var(--text-secondary);
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Custom Select Dropdown Styling */
+.app-city-select {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  outline: none;
+}
+
+.app-city-select option {
+  background: #1e293b;
+  color: white;
+}
+
+/* Expandable Weather Widget (Idle Dialog) */
+.idle-dialog {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  color: white;
+  z-index: 10;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Hover effect only for collapsed state */
+.idle-dialog.collapsed:hover {
+  background: rgba(50, 65, 85, 0.8);
+  transform: scale(1.1);
+}
+
+.idle-dialog.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+.idle-dialog.visible {
+  opacity: 1;
+  pointer-events: auto;
+  /* Transform handled by collapse/expand or hover */
+}
+
+/* Collapsed State (Tiny Icon Button) */
+.idle-dialog.collapsed {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.idle-dialog-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Expanded State (Dialog Box) */
+.idle-dialog.expanded {
+  width: 220px;
+  height: auto;
+  min-height: 150px;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  cursor: pointer;
+}
+
+/* Make sure text elements fade in smoothly */
+.idle-dialog.expanded .idle-dialog-title,
+.idle-dialog.expanded .idle-dialog-content,
+.idle-dialog.expanded .idle-dialog-loading {
+  animation: fadeInContent 0.4s ease forwards;
+  animation-delay: 0.15s;
+  opacity: 0;
+  width: 100%;
+}
+
+@keyframes fadeInContent {
+  to { opacity: 1; }
+}
+
+.idle-dialog-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.idle-dialog-content {
+  text-align: center;
+}
+
+.idle-dialog-temp {
+  font-size: 2.2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #fff, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.idle-dialog-desc {
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+
+.idle-dialog-humid {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: #cbd5e1;
+}
+
+.idle-dialog-loading {
+  font-size: 0.9rem;
+  text-align: center;
+}

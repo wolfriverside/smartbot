@@ -1,0 +1,92 @@
+.arm-config-card {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.arm-config-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.arm-config-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.arm-config-table th, .arm-config-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arm-config-table th {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.joint-name {
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.angle-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.4rem;
+  border-radius: 4px;
+  width: 60px;
+  text-align: center;
+}
+
+/* Chrome, Safari, Edge, Opera */
+.angle-input::-webkit-outer-spin-button,
+.angle-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.angle-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.angle-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.current-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.angle-slider {
+  flex: 1;
+  min-width: 100px;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.angle-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.angle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  margin-top: -5px;
+  cursor: pointer;
+}
+
+.current-input {
+  width: 50px;
+}
